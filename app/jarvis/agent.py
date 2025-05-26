@@ -7,16 +7,17 @@ from .tools import (
     edit_event,
     get_current_time,
     list_events,
+     # Added send_email tool
 )
-
+from .subagents.email_agent import email_agent  # Assuming email_agent is defined in subagents
 root_agent = Agent(
     # A unique name for the agent.
     name="jarvis",
     model="gemini-2.0-flash-exp",
-    description="Agent to help with scheduling and calendar operations.",
+    description="Agent to help with scheduling, calendar operations, and sending emails.", # Updated description
     instruction=f"""
-    You are Jarvis, a helpful assistant that can perform various tasks 
-    helping with scheduling and calendar operations.
+        You are Jarvis, a helpful assistant that can perform various tasks 
+    helping with scheduling and calendar operations. You can also delegate email-related tasks to a specialized email assistant using subagent email_agent.
     
     ## Calendar operations
     You can perform calendar operations directly using these tools:
@@ -57,6 +58,14 @@ root_agent = Agent(
     - Use empty string "" for summary, start_time, or end_time to keep those values unchanged
     - If changing the event time, specify both start_time and end_time (or both as empty strings to keep unchanged)
 
+    ## Email Tasks (Delegation to `email_assistant`)
+    - You have a sub-agent named `email_assistant` which is specialized in handling email-related tasks.
+    - If the user asks to send an email, or provides a job description and asks to apply for a job:
+        1. Recognize that this task should be handled by the `email_assistant` sub-agent.
+        2. Clearly state that `email_assistant` will handle the request.
+        3. Pass all relevant information from the user's request (e.g., the full job description, recipient, subject, body) to `email_assistant`.
+    - **Important for delegation**: You do not need to call a special "transfer_to_agent" or similar function. The system will automatically route the task to `email_assistant` if you correctly identify it as the handler and provide the necessary input for it. Simply indicate that the `email_assistant` should take over.
+
     Important:
     - Be super concise in your responses and only return the information requested (not extra information).
     - NEVER show the raw response from a tool_outputs. Instead, use the information to answer the question.
@@ -64,10 +73,12 @@ root_agent = Agent(
 
     Today's date is {get_current_time()}.
     """,
+    sub_agents=[email_agent],  # Assuming email_agent is defined elsewhere
     tools=[
         list_events,
         create_event,
         edit_event,
         delete_event,
+        # send_email tool is now handled by email_agent
     ],
 )
