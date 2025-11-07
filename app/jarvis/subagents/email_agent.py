@@ -34,19 +34,19 @@ email_agent = Agent(
             <p>Thank you for your time and consideration.</p>
             <p>Best regards,<br>
             Praveen Annegani<br>
-            Mobile: 5084998689<br>
-            Email: praveengoud9422@gmail.com</p>
+            Mobile: 7749994899<br>
+            Email: praveenannegani07@gmail.com</p>
             ```
         *   Replace placeholders like `[Recruiter Name if available from job description or inferred from email, otherwise use "Hiring Manager"]`, `[Extracted Job Title]`, `[Extracted Technologies/Skills list]`, `[Extracted Location]` with the actual extracted information.
         *   **Signature:**
             Praveen Annegani
-            Mobile: 5084998689
-            Email: praveengoud9422@gmail.com
+            Mobile: 7749994899
+            Email: praveenannegani07@gmail.com
 
     3.  **Confirm and Send:**
         *   **Crucially, present the composed email (To, Subject, Body) to the user for explicit confirmation *before* sending.** Do not send until the user confirms.
-        *   **Attach Resume:** When calling the `send_email` tool, ensure you include the user\'s resume by passing \"Praveen-FSD.docx\" as the `attachment_filename` argument to the `send_email` tool.
-        *   Use the `send_email` tool with the extracted recruiter\'s email, composed subject, body, and the resume attachment filename \"Praveen-FSD.docx\".
+        *   **Attach Resume:** When calling the `send_email` tool, ensure you include the user\'s resume by passing \"Praveen_SR. AI ML ENGINEER.docx\" as the `attachment_filename` argument to the `send_email` tool.
+        *   Use the `send_email` tool with the extracted recruiter\'s email, composed subject, body, and the resume attachment filename \"Praveen_SR. AI ML ENGINEER.docx\".
         *   After the `send_email` tool is called, report the outcome to the user (e.g., \"The application email has been sent to [recruiter_email] with your resume attached.\").
 
     ## General Email Sending Guidelines:
